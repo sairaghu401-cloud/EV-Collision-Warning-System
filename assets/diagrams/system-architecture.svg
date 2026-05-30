@@ -1,0 +1,92 @@
+<svg width="1280" height="760" viewBox="0 0 1280 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">EV Collision Warning System Architecture</title>
+  <desc id="desc">Signal flow from HB100 radar and VL53L0X ToF through ESP32 and Raspberry Pi 5 into collision risk classification and vibration warning.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7fbff" />
+      <stop offset="100%" stop-color="#eef6ee" />
+    </linearGradient>
+    <linearGradient id="sensor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e9f2ff"/>
+      <stop offset="100%" stop-color="#d8ecff"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff6dd"/>
+      <stop offset="100%" stop-color="#ffe9b8"/>
+    </linearGradient>
+    <linearGradient id="compute" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecfff0"/>
+      <stop offset="100%" stop-color="#d8f4de"/>
+    </linearGradient>
+    <linearGradient id="risk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe9e9"/>
+      <stop offset="100%" stop-color="#ffd5d5"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#29434e"/>
+    </marker>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#8aa0aa" flood-opacity="0.22"/>
+    </filter>
+    <style>
+      .title { font: 700 34px 'Segoe UI', 'Arial', sans-serif; fill: #16323f; }
+      .subtitle { font: 500 18px 'Segoe UI', 'Arial', sans-serif; fill: #32505d; }
+      .head { font: 700 21px 'Segoe UI', 'Arial', sans-serif; fill: #19333b; }
+      .text { font: 500 15px 'Segoe UI', 'Arial', sans-serif; fill: #2b4c55; }
+      .small { font: 500 13px 'Segoe UI', 'Arial', sans-serif; fill: #355a64; }
+      .conn { stroke: #29434e; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 8 7; }
+      .chip { rx: 20; ry: 20; stroke: #7da0ac; stroke-width: 1.2; filter: url(#softShadow); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="760" fill="url(#bg)"/>
+  <text x="56" y="68" class="title">EV Collision Warning System</text>
+  <text x="56" y="98" class="subtitle">Embedded sensing, signal conditioning, edge acquisition, and collision-risk inference</text>
+
+  <rect x="68" y="170" width="255" height="126" class="chip" fill="url(#sensor)"/>
+  <text x="92" y="214" class="head">HB100 Doppler Radar</text>
+  <text x="92" y="244" class="text">Motion / Doppler return</text>
+  <text x="92" y="270" class="small">Analog microwave IF output</text>
+
+  <rect x="385" y="170" width="255" height="126" class="chip" fill="url(#edge)"/>
+  <text x="410" y="214" class="head">LM358 Conditioning</text>
+  <text x="410" y="244" class="text">Amplification + filtering</text>
+  <text x="410" y="270" class="small">Signal level adaptation</text>
+
+  <rect x="702" y="145" width="250" height="176" class="chip" fill="url(#edge)"/>
+  <text x="730" y="196" class="head">ESP32 Node</text>
+  <text x="730" y="226" class="text">ADC sampling (GPIO34)</text>
+  <text x="730" y="253" class="text">Median / EMA / RMS filters</text>
+  <text x="730" y="280" class="small">UART: distance,motion_int</text>
+
+  <rect x="68" y="430" width="255" height="126" class="chip" fill="url(#sensor)"/>
+  <text x="94" y="474" class="head">VL53L0X ToF Sensor</text>
+  <text x="94" y="504" class="text">Distance measurement</text>
+  <text x="94" y="530" class="small">I2C to ESP32 (SDA21/SCL22)</text>
+
+  <rect x="1000" y="220" width="225" height="106" class="chip" fill="#fff4df"/>
+  <text x="1024" y="262" class="head">USB Serial</text>
+  <text x="1024" y="289" class="text">ESP32 -> Raspberry Pi 5</text>
+
+  <rect x="702" y="410" width="523" height="236" class="chip" fill="url(#compute)"/>
+  <text x="730" y="454" class="head">Raspberry Pi 5 Processing</text>
+  <text x="730" y="487" class="text">FFT-based relative speed estimation (radar stream)</text>
+  <text x="730" y="516" class="text">Sensor fusion (ToF distance + radar speed/intensity)</text>
+  <text x="730" y="545" class="text">TTC computation and Random Forest classification</text>
+  <text x="730" y="574" class="text">Collision risk level: Safe / Warning / High Risk</text>
+
+  <rect x="68" y="615" width="572" height="96" class="chip" fill="url(#risk)"/>
+  <text x="94" y="657" class="head">Haptic Alert Subsystem</text>
+  <text x="94" y="685" class="text">Motor driver + vibration motor with risk-dependent intensity</text>
+
+  <path d="M 323 233 L 385 233" class="conn"/>
+  <path d="M 640 233 L 702 233" class="conn"/>
+  <path d="M 952 233 L 1000 273" class="conn"/>
+  <path d="M 1112 326 L 1112 410" class="conn"/>
+  <path d="M 323 493 C 480 493, 600 493, 702 233" class="conn dashed"/>
+  <path d="M 702 582 C 576 615, 430 638, 640 662" class="conn"/>
+
+  <text x="980" y="362" class="small">streamed records</text>
+  <text x="420" y="395" class="small">parallel distance path</text>
+</svg>

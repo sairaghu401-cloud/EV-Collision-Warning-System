@@ -1,0 +1,63 @@
+<svg width="1280" height="540" viewBox="0 0 1280 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Processing Pipeline Diagram</title>
+  <desc id="desc">Raspberry Pi 5 data-processing workflow showing FFT speed estimation, sensor fusion, TTC, and Random Forest collision classification.</desc>
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fefdf8" />
+      <stop offset="100%" stop-color="#f2f8ff" />
+    </linearGradient>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2b4250"/>
+    </marker>
+    <style>
+      .head { font: 700 30px 'Segoe UI', Arial, sans-serif; fill: #18303f; }
+      .sub { font: 500 17px 'Segoe UI', Arial, sans-serif; fill: #335364; }
+      .bx { rx: 16; ry: 16; stroke: #7c98a7; stroke-width: 1.2; }
+      .t1 { font: 700 19px 'Segoe UI', Arial, sans-serif; fill: #17323b; }
+      .t2 { font: 500 14px 'Segoe UI', Arial, sans-serif; fill: #355861; }
+      .ln { stroke: #2b4250; stroke-width: 3; fill: none; marker-end: url(#arr2); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="540" fill="url(#bg2)"/>
+  <text x="52" y="66" class="head">Raspberry Pi 5 Collision Processing Workflow</text>
+  <text x="52" y="96" class="sub">Implemented analysis stack from streamed sensor records to haptic risk output</text>
+
+  <rect x="54" y="170" width="178" height="130" class="bx" fill="#e4f2ff"/>
+  <text x="72" y="218" class="t1">Ingestion</text>
+  <text x="72" y="245" class="t2">USB serial parse</text>
+  <text x="72" y="267" class="t2">distance,motion_int</text>
+
+  <rect x="276" y="170" width="178" height="130" class="bx" fill="#ecfff4"/>
+  <text x="294" y="218" class="t1">FFT Module</text>
+  <text x="294" y="245" class="t2">Doppler spectrum</text>
+  <text x="294" y="267" class="t2">Relative speed estimate</text>
+
+  <rect x="500" y="170" width="178" height="130" class="bx" fill="#fff6e7"/>
+  <text x="519" y="218" class="t1">Sensor Fusion</text>
+  <text x="519" y="245" class="t2">ToF distance +</text>
+  <text x="519" y="267" class="t2">radar-derived features</text>
+
+  <rect x="724" y="170" width="178" height="130" class="bx" fill="#fcefff"/>
+  <text x="742" y="218" class="t1">TTC Engine</text>
+  <text x="742" y="245" class="t2">TTC = d / v_rel</text>
+  <text x="742" y="267" class="t2">with safe guards</text>
+
+  <rect x="948" y="170" width="178" height="130" class="bx" fill="#ffeceb"/>
+  <text x="966" y="218" class="t1">Random Forest</text>
+  <text x="966" y="245" class="t2">Collision class</text>
+  <text x="966" y="267" class="t2">Safe/Warning/High</text>
+
+  <rect x="500" y="354" width="402" height="114" class="bx" fill="#ffe2df"/>
+  <text x="528" y="398" class="t1">Risk Assessment and Actuation</text>
+  <text x="528" y="426" class="t2">Risk-to-alert mapping -> PWM vibration command to motor driver</text>
+
+  <path class="ln" d="M 232 235 L 276 235"/>
+  <path class="ln" d="M 454 235 L 500 235"/>
+  <path class="ln" d="M 678 235 L 724 235"/>
+  <path class="ln" d="M 902 235 L 948 235"/>
+  <path class="ln" d="M 1037 300 C 1037 345, 860 367, 902 411"/>
+  <path class="ln" d="M 724 300 L 724 354"/>
+
+  <text x="54" y="508" class="t2">Design intent: deterministic edge acquisition on ESP32, heavier inference on Raspberry Pi 5.</text>
+</svg>
